@@ -1,4 +1,4 @@
-name: Python CI - Lab 6
+﻿name: Python CI - Lab 6
 
 on:
   push:
@@ -44,10 +44,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -130,7 +130,7 @@ jobs:
           print("Reports are identical")
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: lab06-${{ matrix.os }}-python-${{ matrix.python-version }}
           path: |
