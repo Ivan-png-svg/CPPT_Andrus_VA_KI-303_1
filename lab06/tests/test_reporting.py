@@ -105,3 +105,11 @@ def test_write_error(tmp_path):
         write_report(tmp_path, "Report")
 
     assert isinstance(exc.value.__cause__, OSError)
+
+
+def test_report_default_args_and_kwargs(books):
+    assert generate_report(books[:1], 2020, books[1], title="Custom") == (
+        generate_report(books, title="Custom")
+    )
+    assert generate_report(books[:1], 2020, books[1]) == generate_report(books)
+    assert "Filter: year >= 2021" in generate_report(books[:1], 2021, books[1])

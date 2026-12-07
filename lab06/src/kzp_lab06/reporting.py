@@ -55,9 +55,11 @@ def format_statistics(
 def generate_report(
     books: list[Book],
     min_year: int = 2020,
+    *additional_books: Book,
     **kwargs: str,
 ) -> str:
     """Generate a report for all and selected books."""
+    books = [*books, *additional_books]
     options = report_options(**kwargs)
     selected = filter_books(books, min_year)
 
