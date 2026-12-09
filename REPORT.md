@@ -176,7 +176,7 @@ Selected records:
 
 ## 12. GitHub Actions
 
-[Python CI](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/actions/workflows/python-ci.yml): Ubuntu, Windows, macOS × Python 3.11, 3.14. Зафіксовано 6 успішних конфігурацій та 6 артефактів для коміту 861d0d4. Wheel доступний у розділі Artifacts відповідного запуску. Скриншот підтверджує CI після виправлення коду; перевірка нової гілки виконується окремо.
+[Python CI](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/actions/workflows/python-ci.yml): Ubuntu, Windows, macOS × Python 3.11, 3.14. Зафіксовано 6 успішних конфігурацій та 6 артефактів для коміту 37d6af9. Wheel доступний у розділі Artifacts відповідного запуску. Скриншот підтверджує CI після виправлення коду; перевірку окремої гілки Python успішно завершено.
 
 ![Матриця CI](docs/lab6/03-ci-matrix.png)
 
