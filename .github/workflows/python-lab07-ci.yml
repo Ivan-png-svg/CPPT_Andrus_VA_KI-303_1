@@ -1,0 +1,157 @@
+name: Python CI - Lab 7
+on:
+  push:
+    branches:
+      - Lab_7
+      - Python
+    paths:
+      - "lab07/**"
+      - ".github/workflows/python-lab07-ci.yml"
+  pull_request:
+    branches:
+      - Python
+    paths:
+      - "lab07/**"
+      - ".github/workflows/python-lab07-ci.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-build:
+    name: Python ${{ matrix.python-version }} - ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+        python-version:
+          - "3.11"
+          - "3.14"
+    defaults:
+      run:
+        working-directory: lab07
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Ruff lint
+        run: python -m ruff check src tests
+      - name: Ruff formatting
+        run: python -m ruff format --check src tests
+      - name: Run automated tests
+        run: python -m pytest -v
+      - name: Generate reports
+        run: >
+          python -m kzp_lab07.cli
+          --input data/input.csv
+          --output reports/ci_report.txt
+          --metadata data/audiobooks.json
+          --object-output reports/ci_object_report.txt
+      - name: Verify CLI error handling
+        shell: python
+        run: |
+          import subprocess
+          import sys
+          result = subprocess.run(
+              [
+                  sys.executable,
+                  "-m",
+                  "kzp_lab07.cli",
+                  "--input",
+                  "data/missing.csv",
+                  "--output",
+                  "reports/error_report.txt",
+              ],
+              capture_output=True,
+              text=True,
+          )
+          assert result.returncode == 1
+          assert result.stderr
+          print("CLI error handling verified")
+      - name: Build package
+        run: python -m build
+      - name: Create clean virtual environment
+        run: python -m venv .venv-wheel
+      - name: Install wheel and verify package
+        shell: python
+        run: |
+          import os
+          import subprocess
+          from pathlib import Path
+          folder = Path.cwd()
+          environment = folder / ".venv-wheel"
+          if os.name == "nt":
+              python = environment / "Scripts" / "python.exe"
+          else:
+              python = environment / "bin" / "python"
+          wheels = list((folder / "dist").glob("*.whl"))
+          assert len(wheels) == 1
+          env = os.environ.copy()
+          env.pop("PYTHONPATH", None)
+          subprocess.run(
+              [
+                  str(python),
+                  "-m",
+                  "pip",
+                  "install",
+                  "--no-deps",
+                  str(wheels[0]),
+              ],
+              check=True,
+              env=env,
+          )
+          subprocess.run(
+              [
+                  str(python),
+                  "-m",
+                  "kzp_lab07.cli",
+                  "--input",
+                  str(folder / "data" / "input.csv"),
+                  "--output",
+                  str(folder / "reports" / "wheel_report.txt"),
+                  "--metadata",
+                  str(folder / "data" / "audiobooks.json"),
+                  "--object-output",
+                  str(folder / "reports" / "wheel_object_report.txt"),
+              ],
+              check=True,
+              env=env,
+          )
+          reports = folder / "reports"
+          assert (
+              (reports / "ci_report.txt").read_bytes()
+              == (reports / "wheel_report.txt").read_bytes()
+          )
+          assert (
+              (reports / "ci_object_report.txt").read_bytes()
+              == (reports / "wheel_object_report.txt").read_bytes()
+          )
+          assert (
+              (reports / "ci_report.txt").read_bytes()
+              == (folder / "tests" / "fixtures" /
+                  "baseline_report.txt").read_bytes()
+          )
+          print("Wheel installation verified")
+          print("All reports are identical")
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: lab07-${{ matrix.os }}-python-${{ matrix.python-version }}
+          path: |
+            lab07/dist/*.whl
+            lab07/dist/*.tar.gz
+            lab07/reports/ci_report.txt
+            lab07/reports/ci_object_report.txt
+            lab07/reports/wheel_report.txt
+            lab07/reports/wheel_object_report.txt
+          if-no-files-found: error

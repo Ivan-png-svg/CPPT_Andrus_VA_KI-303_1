@@ -67,3 +67,61 @@ python -m kzp_lab06.benchmark
 - Git-тег: `lab6-v6.0.0`.
 
 Детальний звіт наведено у [REPORT.md](REPORT.md).
+---
+# Лабораторна робота №7 — ООП у Python
+## 1. Мета та варіант
+Варіант 1 — «Бібліотека». Перехід від словникового
+представлення записів до об'єктно-орієнтованої моделі.
+ЛР №6 збережено без змін.
+## 2. Об'єктна модель
+- Book — базовий клас із валідацією властивостей.
+- PrintedBook — друкована книжка.
+- AudioBook — аудіокнижка.
+- Readable — протокол спільної поведінки.
+- BookSummary — незмінний dataclass для підсумків.
+- ManagedTextFile — власний контекстний менеджер.
+Формат CSV попередньої роботи збережено.
+Тривалість аудіокнижок задається через audiobooks.json.
+## 3. Встановлення та запуск
+```powershell
+cd lab07
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+python -m kzp_lab07.cli --input data/input.csv --output reports/report.txt --metadata data/audiobooks.json --object-output reports/object_report.txt
+```
+## 4. Тестування та збірка
+```powershell
+python -m pytest -q
+python -m ruff check src tests
+python -m ruff format --check src tests
+python -m build
+python -m kzp_lab07.benchmark
+```
+Пройдено 134 тести ЛР №7 та повторно 67 тестів ЛР №6.
+Ruff, wheel, sdist і чисте встановлення пакета успішні.
+Контрольні звіти побайтово ідентичні.
+## 5. Результати
+| Показник | Усі книжки | Відібрані |
+|---|---:|---:|
+| Кількість | 8 | 6 |
+| Сторінки | 2352 | 1568 |
+| Унікальні автори | 7 | 6 |
+| Час читання, хв | 1770 | 1378 |
+## 6. Порівняння пам'яті
+На 100 000 записах:
+| Модель | Звичайна обробка | Потокова |
+|---|---:|---:|
+| Словникова, ЛР 6 | 38.129 MiB | 0.189 MiB |
+| Об'єктна, ЛР 7 | 31.265 MiB | 0.189 MiB |
+Зменшення пікових виділень пам'яті звичайного
+алгоритму становить приблизно 18%.
+## 7. CI та процес розробки
+- Версія пакета: 7.0.0.
+- Робоча гілка: Lab_7.
+- Цільова гілка: Python.
+- Issues: #39, #40, #41.
+- CI: Ubuntu, Windows, macOS; Python 3.11 та 3.14.
+- Усі 6 конфігурацій успішні, отримано 6 артефактів.
+[GitHub Actions та wheel-артефакти](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/actions/runs/49116764342).
+Детальний опис наведено у REPORT.md.

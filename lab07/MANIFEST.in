@@ -1,0 +1,6 @@
+include README.md
+include data/input.csv
+include data/empty.csv
+include data/no_matches.csv
+include data/audiobooks.json
+recursive-include tests/fixtures *.txt
