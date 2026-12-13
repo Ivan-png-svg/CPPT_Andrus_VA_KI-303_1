@@ -176,7 +176,7 @@ Selected records:
 
 ## 12. GitHub Actions
 
-[Python CI](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/actions/workflows/python-ci.yml): Ubuntu, Windows, macOS × Python 3.11, 3.14. Зафіксовано 6 успішних конфігурацій та 6 артефактів для коміту 37d6af9. Wheel доступний у розділі Artifacts відповідного запуску. Скриншот підтверджує CI після виправлення коду; перевірку окремої гілки Python успішно завершено.
+[Python CI](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/actions/workflows/python-ci.yml): Ubuntu, Windows, macOS × Python 3.11, 3.14. Зафіксовано 6 успішних конфігурацій та 6 артефактів для коміту 37d6af9. Wheel доступний у розділі Artifacts відповідного запуску. Скриншот підтверджує CI після виправлення коду; перевірку окремої гілки main-python успішно завершено.
 
 ![Матриця CI](docs/lab6/03-ci-matrix.png)
 
@@ -194,7 +194,7 @@ Selected records:
 | #36 | CLI, звіт, тести | pytest, коди 0 і 1 |
 | #37 | Якість, CI, потоковий аналіз, документація | Ruff, wheel, benchmark, CI |
 
-[PR #38](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/pull/38) об’єднано з main. [Тег lab6-v6.0.0](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/tree/lab6-v6.0.0) та [Release](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/releases/tag/lab6-v6.0.0) створено; Issues #35–37 закриті за підтвердженням студента. PR #38 є історичним записом; актуальна гілка лабораторної — [Python](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/tree/Python).
+[PR #38](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/pull/38) об’єднано з main. [Тег lab6-v6.0.0](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/tree/lab6-v6.0.0) та [Release](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/releases/tag/lab6-v6.0.0) створено; Issues #35–37 закриті за підтвердженням студента. PR #38 є історичним записом; актуальна гілка лабораторної — [main-python](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/tree/main-python).
 
 ![Планування через Issues](docs/lab6/01-issues.png)
 
@@ -216,7 +216,7 @@ ChatGPT аналізував методичні вимоги, пропонува
 
 ### 14.3. Зауваження викладача
 
-Для розділення мов програмування визначено гілку main для Java (ЛР 1–5) та гілку Python для Python (ЛР 6), з окремими документацією та CI.
+Для розділення мов програмування визначено гілку main для Java (ЛР 1–5) та гілку main-python для Python (ЛР 6), з окремими документацією та CI.
 
 ## 15. Відповіді на контрольні питання методички
 
@@ -310,7 +310,7 @@ args є кортежем, kwargs — словником.
 
 ## 17. Висновки
 
-Реалізовано Python-пакет варіанта 1, підтверджено 67 тестів локально, Ruff, wheel, кросплатформний CI та потокове агрегування. Попередні Java-лабораторні збережено. Окрему гілку Python підготовлено відповідно до зауваження викладача.
+Реалізовано Python-пакет варіанта 1, підтверджено 67 тестів локально, Ruff, wheel, кросплатформний CI та потокове агрегування. Попередні Java-лабораторні збережено. Окрему гілку main-python підготовлено відповідно до зауваження викладача.
 ---
 # ЗВІТ З ЛАБОРАТОРНОЇ РОБОТИ №7
 **Варіант 1 — Бібліотека**
@@ -552,13 +552,13 @@ GitHub Actions:
 | #39 | Об'єктна модель | Тести класів |
 | #40 | Обробка даних і тестування | pytest, CLI, звіти |
 | #41 | Документація та CI/CD | Ruff, wheel, CI |
-Робоча гілка Lab_7 створена на основі Python.
+Робоча гілка Lab_7 створена на основі main-python.
 Попередні лабораторні не перезаписувалися.
 Перший commit: a42cd4b.
 Версія пакета: 7.0.0.
 Pull Request: #42.
 Статус: MERGED.
-Цільова гілка: Python.
+Цільова гілка: main-python.
 Merge commit: 7912b6e.
 Issues: #39, #40, #41 — CLOSED.
 Фінальний CI: 6 успішних конфігурацій.

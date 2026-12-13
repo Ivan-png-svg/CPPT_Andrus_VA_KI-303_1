@@ -3,13 +3,13 @@ on:
   push:
     branches:
       - Lab_7
-      - Python
+      - main-python
     paths:
       - "lab07/**"
       - ".github/workflows/python-lab07-ci.yml"
   pull_request:
     branches:
-      - Python
+      - main-python
     paths:
       - "lab07/**"
       - ".github/workflows/python-lab07-ci.yml"

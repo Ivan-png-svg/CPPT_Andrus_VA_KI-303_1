@@ -60,7 +60,7 @@ python -m kzp_lab06.benchmark
 
 Успішно пройдено всі шість конфігурацій CI та сформовано шість артефактів.
 
-- Гілка: `Python`.
+- Гілка: `main-python`.
 - Issues: #35, #36, #37.
 - Історичний Pull Request: #38, об'єднаний з `main` до розділення гілок.
 - Версія пакета: `6.0.0`.
@@ -119,14 +119,14 @@ Ruff, wheel, sdist і чисте встановлення пакета успі�
 ## 7. CI та процес розробки
 - Версія пакета: 7.0.0.
 - Робоча гілка: Lab_7.
-- Цільова гілка: Python.
+- Цільова гілка: main-python.
 - Issues: #39, #40, #41.
 - CI: Ubuntu, Windows, macOS; Python 3.11 та 3.14.
 - Усі 6 конфігурацій успішні, отримано 6 артефактів.
 [GitHub Actions та wheel-артефакти](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/actions/runs/49117666501).
 Детальний опис наведено у [REPORT.md](REPORT.md).
 
-- [Pull Request №42](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/pull/42) — об’єднано з Python.
+- [Pull Request №42](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/pull/42) — об’єднано з main-python.
 - [Реліз lab7-v7.0.0](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/releases/tag/lab7-v7.0.0) — wheel та sdist.
 - [Скриншоти виконання](docs/lab7/).
 - Issues №39–41 закрито.

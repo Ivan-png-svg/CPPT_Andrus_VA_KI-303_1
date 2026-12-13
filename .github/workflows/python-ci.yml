@@ -3,14 +3,14 @@ name: Python CI - Lab 6
 on:
   push:
     branches:
-      - Python
+      - main-python
     paths:
       - "lab06/**"
       - ".github/workflows/python-ci.yml"
 
   pull_request:
     branches:
-      - Python
+      - main-python
     paths:
       - "lab06/**"
       - ".github/workflows/python-ci.yml"
