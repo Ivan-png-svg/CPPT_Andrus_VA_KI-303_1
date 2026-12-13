@@ -123,5 +123,10 @@ Ruff, wheel, sdist і чисте встановлення пакета успі�
 - Issues: #39, #40, #41.
 - CI: Ubuntu, Windows, macOS; Python 3.11 та 3.14.
 - Усі 6 конфігурацій успішні, отримано 6 артефактів.
-[GitHub Actions та wheel-артефакти](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/actions/runs/49116764342).
-Детальний опис наведено у REPORT.md.
+[GitHub Actions та wheel-артефакти](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/actions/runs/49117666501).
+Детальний опис наведено у [REPORT.md](REPORT.md).
+
+- [Pull Request №42](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/pull/42) — об’єднано з Python.
+- [Реліз lab7-v7.0.0](https://github.com/Ivan-png-svg/CPPT_Andrus_VA_KI-303_1/releases/tag/lab7-v7.0.0) — wheel та sdist.
+- [Скриншоти виконання](docs/lab7/).
+- Issues №39–41 закрито.
