@@ -56,30 +56,37 @@ class Book:
 
     @property
     def title(self) -> str:
+        """Return the book title."""
         return self._title
 
     @property
     def author(self) -> str:
+        """Return the book author."""
         return self._author
 
     @property
     def genre(self) -> str:
+        """Return the book genre."""
         return self._genre
 
     @property
     def year(self) -> int:
+        """Return the publication year."""
         return self._year
 
     @year.setter
     def year(self, value: int) -> None:
+        """Validate and update the publication year."""
         self._year = self._validate_integer(value)
 
     @property
     def pages(self) -> int:
+        """Return the number of pages."""
         return self._pages
 
     @pages.setter
     def pages(self, value: int) -> None:
+        """Validate and update the number of pages."""
         self._pages = self._validate_integer(value)
 
     def reading_time(self) -> float:
@@ -138,10 +145,12 @@ class AudioBook(Book):
 
     @property
     def duration_minutes(self) -> float:
+        """Return the audiobook duration in minutes."""
         return self._duration_minutes
 
     @duration_minutes.setter
     def duration_minutes(self, value: float) -> None:
+        """Validate and update the audiobook duration."""
         if (
             isinstance(value, bool)
             or not isinstance(value, (int, float))
